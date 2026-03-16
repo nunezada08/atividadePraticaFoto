@@ -2,6 +2,8 @@ import express from 'express';
 import 'dotenv/config';
 import alunoRoutes from './routes/alunoRoute.js';
 import fotoRoute from './routes/fotoRoute.js';
+import pdfRoute from './routes/pdfRoute.js';
+
 
 
 const app = express();
@@ -17,6 +19,9 @@ app.get('/', (req, res) => {
 app.use('/alunos', alunoRoutes);
 
 app.use('/alunos', fotoRoute)
+
+app.use('/alunos', pdfRoute)
+app.use('/uploads', express.static('uploads'));
 
 app.use((req, res) => {
     res.status(404).json({ error: 'Rota não encontrada' });
