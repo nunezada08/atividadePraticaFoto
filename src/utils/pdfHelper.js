@@ -6,7 +6,7 @@ export async function gerarPdfAluno(aluno) {
 
     if (aluno.foto) {
         const base64 = fs.readFileSync(aluno.foto).toString('base64');
-        fotoHtml = `<img src="data:image/jpeg;base64, ${base64}" width="120"/>`;
+        fotoHtml = `<img src="data:image/jpeg;base64, ${base64}" width="80" style="border-radius: 15px;"/>`;
 
     }
 
@@ -14,12 +14,12 @@ export async function gerarPdfAluno(aluno) {
     const html = `<!DOCTYPE html>
 <html>
     <body>
-        <h1>Relatorio do Aluno</h1>
+        <h1 style="text-align: center;">Relatorio do Aluno</h1>
 
-        <p>Foto: ${fotoHtml}</p>
-        <p>Nome: ${aluno.nome}</p>
-        <p>Escola: ${aluno.escola || '-'}</p>
-        <p>Turma: ${aluno.turma || '-'}</p>
+        <p style="text-align: center;">Foto: ${fotoHtml}</p>
+        <p style="text-align: center;">Nome: ${aluno.nome}</p>
+        <p style="text-align: center;">Escola: ${aluno.escola || '-'}</p>
+        <p style="text-align: center;">Turma: ${aluno.turma || '-'}</p>
     </body>
 </html>`;
 
